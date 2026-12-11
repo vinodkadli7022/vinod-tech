@@ -194,10 +194,10 @@ export const INDUSTRIAL_PROJECT = {
 
 export const EXPERIENCE = [
   {
-    years: "2026 — Present",
+    years: "2026",
     role: "Full-Stack Engineer Intern",
     company: "Saarthi",
-    description: "Building and shipping production FastAPI microservices.",
+    description: "Built and shipped production FastAPI microservices.",
   },
   {
     years: "2023 — 2027",
