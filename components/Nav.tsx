@@ -12,8 +12,7 @@ export default function Nav() {
     <header className="site-header">
       <div className="shell nav-inner">
         <Link className="brand" href="/">
-          <span className="brand-mark" aria-hidden="true">VK</span>
-          <span>{PROFILE.firstName} {PROFILE.lastName}</span>
+          {PROFILE.firstName} {PROFILE.lastName}
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           {links.map(({ label, href }) => (
