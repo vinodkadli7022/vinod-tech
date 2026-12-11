@@ -1,72 +1,45 @@
-import type { Metadata } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import Footer from "@/components/Footer";
+import Nav from "@/components/Nav";
+import { PROFILE, SITE_URL } from "@/lib/content";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const name = `${PROFILE.firstName} ${PROFILE.lastName}`;
+const title = `${name} | Full-Stack & AI Engineer`;
+const description = "Vinodkumar Kadli is a full-stack and AI engineer in Bengaluru building multi-agent workflows, search systems, and production APIs.";
 
 export const metadata: Metadata = {
-  title: "Vinodkumar — Full-Stack Engineer & AI Agent Builder",
-  description: "Full-stack engineer building multi-agent AI systems, RAG pipelines, and production FastAPI services. Shipping scalable products that solve real business problems.",
-  keywords: ["Vinodkumar", "Full-Stack Engineer", "AI Agent Builder", "FastAPI", "React", "Next.js", "TypeScript", "Python", "Multi-agent systems", "RAG pipelines", "Software Developer", "Bengaluru"],
-  authors: [{ name: "Vinodkumar", url: "https://github.com/vinodkadli7022" }],
-  creator: "Vinodkumar",
-  publisher: "Vinodkumar",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${name}` },
+  description,
+  authors: [{ name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Vinodkumar — Full-Stack Engineer & AI Agent Builder",
-    description: "Full-stack engineer building multi-agent AI systems, RAG pipelines, and production FastAPI services. Shipping scalable products that solve real business problems.",
+    title,
+    description,
+    url: "/",
     type: "website",
     locale: "en_IN",
-    siteName: "Vinodkumar Portfolio",
+    siteName: name,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vinodkumar — Full-Stack Engineer & AI Agent Builder",
-    description: "Full-stack engineer building multi-agent AI systems, RAG pipelines, and production FastAPI services.",
-  },
-  alternates: {
-    canonical: "/",
-  }
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#f8f9f3" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable} scroll-smooth`}
-    >
-      <body className="bg-cream text-ink font-sans selection:bg-indigo-soft selection:text-ink min-h-screen">
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`}>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );

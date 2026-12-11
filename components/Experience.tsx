@@ -1,42 +1,55 @@
-import { EXPERIENCE_TIMELINE } from "@/lib/content";
+import { CONTACT_LINKS, EXPERIENCE, HONORS, PROFILE, STACK } from "@/lib/content";
 
 export default function Experience() {
   return (
-    <section id="experience" className="w-full py-16 md:py-24 hairline-b">
-      <div className="max-w-[920px] mx-auto px-6 sm:px-7">
-        {/* Section Heading */}
-        <span className="font-mono text-xs uppercase tracking-widest text-muted block mb-10 md:mb-14">
-          Experience & Education
-        </span>
-
-        {/* Timeline Entries */}
-        <div className="flex flex-col gap-10 md:gap-12">
-          {EXPERIENCE_TIMELINE.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col sm:flex-row gap-2 sm:gap-8 items-start"
-            >
-              {/* Date Column (Left on Desktop, Stacked on Mobile) */}
-              <div className="sm:w-[180px] shrink-0 font-mono text-xs sm:text-sm tracking-widest text-muted">
-                {item.years}
-              </div>
-
-              {/* Content Column (Right on Desktop, Stacked on Mobile) */}
-              <div className="flex-1 flex flex-col gap-1.5">
-                <h3 className="font-display font-[450] text-lg sm:text-xl text-ink leading-tight">
-                  {item.role}
-                </h3>
-                <span className="font-mono text-xs font-bold text-indigo uppercase tracking-widest">
-                  {item.company}
-                </span>
-                <p className="font-sans text-sm sm:text-base text-ink-soft leading-relaxed mt-1">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
+    <div className="shell">
+      <section className="section about" id="about" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title">About me<span className="accent">.</span></h2>
+          <p className="about-bio">{PROFILE.bio}</p>
         </div>
-      </div>
-    </section>
+        <div id="stack" className="stack">
+          <h3>Tools I work with</h3>
+          <dl>
+            {STACK.map(({ label, items }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section className="section" id="experience" aria-labelledby="experience-title">
+        <div className="section-heading">
+          <h2 id="experience-title">Experience<span className="accent">.</span></h2>
+          <a className="text-link" href={CONTACT_LINKS.resume}>View résumé</a>
+        </div>
+        <ol className="timeline">
+          {EXPERIENCE.map(({ years, role, company, description }) => (
+            <li key={role}>
+              <p className="eyebrow timeline-years">{years}</p>
+              <div>
+                <h3>{role}</h3>
+                <p className="timeline-company">{company}</p>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="honors" id="honors">
+          <h3>Recognition</h3>
+          <ul>
+            {HONORS.map(({ award, event, description }) => (
+              <li key={event}>
+                <p className="eyebrow">{award}</p>
+                <h4>{event}</h4>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
   );
 }

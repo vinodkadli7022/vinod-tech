@@ -1,4 +1,6 @@
 import { ImageResponse } from 'next/og'
+
+export const dynamic = "force-static";
  
 export const size = {
   width: 32,
@@ -11,9 +13,9 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 22,
-          background: '#1C1B17', // Match --ink
-          color: '#FFFDF8',      // Match --white
+          fontSize: 15,
+          background: '#1a3828',
+          color: '#e7f785',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -24,7 +26,7 @@ export default function Icon() {
           fontFamily: 'sans-serif'
         }}
       >
-        V
+        VK
       </div>
     ),
     {

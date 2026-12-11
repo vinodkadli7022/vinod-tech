@@ -1,85 +1,45 @@
-import { HERO_CONTENT, CONTACT_LINKS } from "@/lib/content";
 import Image from "next/image";
+import Link from "next/link";
+import { CONTACT_LINKS, PROFILE, VOICE_KHATA } from "@/lib/content";
+import ProjectVisual from "@/components/ProjectVisual";
 
 export default function Hero() {
   return (
-    <section className="w-full pt-12 pb-16 md:pt-20 md:pb-24 hairline-b">
-      <div className="max-w-[920px] mx-auto px-6 sm:px-7">
-        <div className="flex flex-col md:flex-row gap-10 md:gap-12 items-center md:items-start justify-between">
-
-          {/* Left Column: Text Content */}
-          <div className="flex-1 w-full md:w-[60%]">
-            {/* Eyebrow */}
-            <span className="font-mono text-xs uppercase tracking-widest text-muted block mb-4 md:mb-6">
-              {HERO_CONTENT.eyebrow}
-            </span>
-
-            {/* H1 */}
-            <h1 className="font-display font-[450] text-5xl sm:text-6xl tracking-tight leading-[1.05] text-ink">
-              {HERO_CONTENT.name}
-              <span className="block text-indigo italic font-normal mt-2 sm:mt-3">
-                {HERO_CONTENT.tagline}
-              </span>
-            </h1>
-
-            {/* Subline */}
-            <p className="mt-6 md:mt-8 font-sans text-base sm:text-lg text-ink-soft leading-relaxed">
-              {HERO_CONTENT.subline}
-            </p>
-
-            {/* Meta row */}
-            <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-y-2 font-mono text-[11px] sm:text-xs text-muted">
-              {HERO_CONTENT.meta.map((item, idx) => (
-                <div key={idx} className="flex items-center">
-                  {idx > 0 && <span className="mx-3 text-line select-none">•</span>}
-                  <span className="tracking-widest">→ {item}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Resume Button */}
-            <div className="mt-6">
-              <a
-                href={CONTACT_LINKS.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-indigo px-3 py-1.5 border border-indigo-soft rounded-[3px] hover:bg-indigo hover:text-white hover:border-indigo transition-all duration-200"
-              >
-                <svg
-                  className="w-3 h-3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                  />
-                </svg>
-                Resume
-              </a>
-            </div>
+    <section className="shell hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow hero-role">{PROFILE.role}</p>
+        <h1 id="hero-title">AI systems.<br /><span>Web products.</span></h1>
+        <p className="hero-intro">{PROFILE.intro}</p>
+        <div className="actions hero-actions">
+          <a className="button button-primary" href="#work">Explore projects</a>
+          <a className="button" href={CONTACT_LINKS.resume}>View résumé</a>
+        </div>
+        <div className="hero-signature">
+          <Image
+            src="/vinod-avatar.webp"
+            alt=""
+            width={48}
+            height={48}
+            className="signature-photo"
+          />
+          <div>
+            <p>{PROFILE.firstName} {PROFILE.lastName}</p>
+            <p>{PROFILE.location}</p>
           </div>
-
-          {/* Right Column: Headshot */}
-          <div className="w-full md:w-[40%] max-w-[240px] md:max-w-none mx-auto md:mx-0 shrink-0 select-none mt-8 md:mt-0">
-            <div className="relative w-full aspect-[3/4] bg-cream border border-line rounded-[2px] overflow-hidden">
-              <Image
-                src="/vinod-headshot.jpg"
-                alt="Vinodkumar"
-                fill
-                sizes="(max-width: 768px) 240px, 40vw"
-                className="object-cover object-top grayscale contrast-[1.05] brightness-[1.02] sepia-[.08]"
-                priority
-              />
-            </div>
-          </div>
-
         </div>
       </div>
+      <figure className="spotlight">
+        <ProjectVisual visual={VOICE_KHATA.visual} large />
+        <figcaption className="spotlight-caption">
+          <div>
+            <p className="eyebrow">Voice-first bookkeeping</p>
+            <h2>{VOICE_KHATA.title}</h2>
+          </div>
+          <Link className="button button-small button-primary" href={`/work/${VOICE_KHATA.slug}`} aria-label="Read the Voice Khata case study">
+            Case study
+          </Link>
+        </figcaption>
+      </figure>
     </section>
   );
 }
