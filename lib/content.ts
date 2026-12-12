@@ -87,6 +87,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description: "An evidence-aware verifier that checks individual claims against retrieved passages and can defer uncertain judgments.",
     result: "Evaluated on a held-out RAGTruth test set",
     role: "University research project · Four-person team",
+    live: "https://hallucination-ac5g.onrender.com/",
     visual: { kind: "results", metrics: [
       { value: "91.89%", label: "Test accuracy" },
       { value: "18,657", label: "Held-out claims" },
@@ -147,6 +148,7 @@ export const MORE_PROJECTS: Project[] = [
     description: "A Next.js project that brings rank estimation, past-paper practice, and college discovery into one KCET resource.",
     result: "Search, filter, and compare colleges",
     tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+    live: "https://kcet-all-in-one.vercel.app/",
   },
   {
     title: "Candidate Search Engine",
