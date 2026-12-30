@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_LINKS, PROFILE, VOICE_KHATA } from "@/lib/content";
+import { CONTACT_LINKS, DUBLOOP, PROFILE } from "@/lib/content";
 import ProjectVisual from "@/components/ProjectVisual";
 
 export default function Hero() {
@@ -29,13 +29,13 @@ export default function Hero() {
         </div>
       </div>
       <figure className="spotlight">
-        <ProjectVisual visual={VOICE_KHATA.visual} large />
+        <ProjectVisual visual={DUBLOOP.visual} large />
         <figcaption className="spotlight-caption">
           <div>
-            <p className="eyebrow">Voice-first bookkeeping</p>
-            <h2>{VOICE_KHATA.title}</h2>
+            <p className="eyebrow">AI content &amp; game generation</p>
+            <h2>{DUBLOOP.title}</h2>
           </div>
-          <Link className="button button-small button-primary" href={`/work/${VOICE_KHATA.slug}`} aria-label="Read the Voice Khata case study">
+          <Link className="button button-small button-primary" href={`/work/${DUBLOOP.slug}`} aria-label="Read the DubLoop case study">
             Case study
           </Link>
         </figcaption>

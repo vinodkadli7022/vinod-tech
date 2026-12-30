@@ -31,10 +31,34 @@ export default function ProjectVisual({
     );
   }
 
+  if (visual.kind === "dubloop") {
+    return (
+      <div className="project-art dubloop-art">
+        <Image
+          src="/projects/dubloop-studio.webp"
+          alt="DubLoop Studio system-health dashboard in offline demonstration mode"
+          className="dubloop-studio"
+          width={1024}
+          height={824}
+          loading={large ? "eager" : undefined}
+        />
+        <Image
+          src="/projects/dubloop-play.webp"
+          alt="DubLoop Play mobile feed showing a sample trivia game"
+          className="dubloop-play"
+          width={474}
+          height={1024}
+          loading={large ? "eager" : undefined}
+          fetchPriority={large ? "high" : undefined}
+        />
+      </div>
+    );
+  }
+
   if (visual.kind === "results") {
     return (
       <div className="project-art results-art">
-        <p className="eyebrow">RAGTruth test set</p>
+        <p className="eyebrow">{visual.label}</p>
         <dl>
           {visual.metrics.map(({ value, label }) => (
             <div key={label}>
@@ -48,8 +72,8 @@ export default function ProjectVisual({
   }
 
   return (
-    <div className={`project-art image-art${visual.alt ? " screenshot-art" : ""}`}>
-      {visual.alt ? (
+    <div className={`project-art image-art${visual.framed ? " screenshot-art" : ""}`}>
+      {visual.framed ? (
         <Image
           src={visual.source}
           alt={visual.alt}
@@ -60,7 +84,7 @@ export default function ProjectVisual({
       ) : (
         <Image
           src={visual.source}
-          alt=""
+          alt={visual.alt}
           fill
           sizes={large ? "(max-width: 1300px) 94vw, 1240px" : "(max-width: 740px) 90vw, 600px"}
           fetchPriority={large ? "high" : undefined}

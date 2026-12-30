@@ -11,7 +11,7 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" }
 
 const name = `${PROFILE.firstName} ${PROFILE.lastName}`;
 const title = `${name} | Full-Stack & AI Engineer`;
-const description = "Vinodkumar Kadli is a full-stack and AI engineer in Bengaluru building multi-agent workflows, search systems, and production APIs.";
+const description = "Vinodkumar Kadli is a full-stack and AI engineer in Bengaluru building AI agents, evaluated content pipelines, full-stack products, and interactive web games.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -198,6 +198,24 @@ button { color: inherit; font: inherit; }
 .voice-screen-back { top: 18%; left: 49%; transform: rotate(11deg); }
 .voice-art:hover .voice-screen-front { transform: translateY(-3px) rotate(-9deg); }
 .voice-art:hover .voice-screen-back { transform: translateY(-3px) rotate(9deg); }
+.project-card .voice-art { aspect-ratio: 1.92; }
+.project-card .voice-screen { width: 27%; }
+
+.dubloop-art {
+  aspect-ratio: 1.46;
+  background:
+    radial-gradient(ellipse at 72% 50%, #466c37, transparent 68%),
+    linear-gradient(135deg, #1a3828, #11291f);
+}
+.dubloop-art img {
+  position: absolute;
+  height: auto;
+  border: 0.3rem solid #161f1b;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.25rem 2rem #071b1666;
+}
+.dubloop-studio { top: 12%; left: 6%; width: 66%; }
+.dubloop-play { top: 8%; right: 6%; width: 28%; transform: rotate(4deg); }
 
 /* Project gallery and archive */
 .section { padding-block: clamp(2.75rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
@@ -339,7 +357,11 @@ button { color: inherit; font: inherit; }
 .case-lead { max-width: 43rem; margin-top: 0.72rem; color: var(--muted); font-size: clamp(1.125rem, 2vw, 1.35rem); }
 .case-cover { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
 .case-cover .project-art { aspect-ratio: 2.5; }
+.case-cover .image-art:not(.screenshot-art) { aspect-ratio: 1.78; }
 .case-cover .screenshot-art { aspect-ratio: 1.94; }
+.case-cover .dubloop-art { aspect-ratio: 1.92; }
+.case-cover .dubloop-studio { width: 58%; left: 9%; }
+.case-cover .dubloop-play { width: 20%; right: 12%; }
 .case-cover .voice-art { aspect-ratio: 2.35; }
 .case-cover .voice-screen { width: 20%; }
 .case-cover .voice-screen-front { left: 30%; top: 13%; }

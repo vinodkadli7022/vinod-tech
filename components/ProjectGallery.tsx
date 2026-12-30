@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FEATURED_PROJECTS, VOICE_KHATA, type FeaturedProject } from "@/lib/content";
+import { DUBLOOP, FEATURED_PROJECTS, type FeaturedProject } from "@/lib/content";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectVisual from "@/components/ProjectVisual";
 
-const filters = ["All projects", "AI & data", "Web & systems"] as const;
+const filters = ["All projects", "AI & data", "Web & systems", "Games & graphics"] as const;
 type Filter = (typeof filters)[number];
-const galleryProjects = FEATURED_PROJECTS.filter((project) => project.slug !== VOICE_KHATA.slug);
+const galleryProjects = FEATURED_PROJECTS.filter((project) => project.slug !== DUBLOOP.slug);
 
 function ProjectCard({ project }: { project: FeaturedProject }) {
   return (

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) notFound();
 
   const { title, description, visual } = project;
-  const image = visual.kind === "image" ? visual.source : undefined;
+  const image = visual.kind === "image" ? visual.source : visual.kind === "dubloop" ? "/projects/dubloop-studio.webp" : undefined;
   const url = `/work/${slug}`;
   return {
     title,
@@ -51,7 +51,8 @@ export default async function ProjectPage({ params }: Props) {
       <figure className="case-cover">
         <ProjectVisual visual={project.visual} large />
         {project.visual.kind === "voice" && <figcaption>Voice Khata app designs with sample shop data</figcaption>}
-        {project.visual.kind === "image" && project.visual.alt && <figcaption>ComplianceAI demo with sample restaurant data</figcaption>}
+        {project.visual.kind === "dubloop" && <figcaption>DubLoop Play and Studio screenshots from the repository’s offline demo.</figcaption>}
+        {project.visual.kind === "image" && project.visual.caption && <figcaption>{project.visual.caption}</figcaption>}
       </figure>
       <div className="case-content">
         <aside className="case-facts" aria-label="Project facts">
